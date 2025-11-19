@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Dashboard — Quikmono</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/gh/calcom/font@v2/fonts.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" />
+    <!-- TextType styles -->
+    <link rel="stylesheet" href="TextType.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="bg-orbs" aria-hidden="true"></div>
+      <div class="hero-content">
+        <!-- replaced static H1 with react mount point -->
+        <div id="text-type-root" style="width:100%;"></div>
+        <p class="byline">by Quikmono</p>
+        <a href="#categories" class="scroll-hint" aria-label="Défiler vers les catégories">↓ Défiler</a>
+      </div>
+    </header>
+
+    <main id="categories" class="container">
+      <h2>Catégories</h2>
+      <div class="grid">
+        <a class="card" href="#" id="steam-card">
+          <h3>Comment craquer les jeux de Steam</h3>
+          <p>Un clin d'œil humoristique — sans piraterie.</p>
+        </a>
+        <a class="card" href="useful-links.html">
+          <h3>Lien utile</h3>
+          <p>Ressources et liens pratiques (ISO, outils, support).</p>
+        </a>
+
+        <!-- Added Archive card (obfuscated; requires admin code via modal) -->
+        <a class="card obfuscated" href="#" id="archive-card" aria-describedby="archive-note">
+          <h3>Archive</h3>
+          <p>https://*********** (accès administrateur requis)</p>
+        </a>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>© Quikmono</p>
+    </footer>
+
+    <!-- Loading overlay -->
+    <div id="loading-overlay" aria-hidden="true">
+      <div class="loader" role="status" aria-label="Chargement">
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+      </div>
+    </div>
+
+    <!-- Version badge -->
+    <div id="version-badge" aria-hidden="true">V 2.1</div>
+
+    <!-- Admin guard modal -->
+    <div id="admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-title" aria-hidden="true">
+      <div class="admin-dialog">
+        <h3 id="admin-title">Attention</h3>
+        <p>Cette action ne peut qu'être exécutée par un administrateur.<br>Veuillez rentrer votre code administrateur.</p>
+        <form id="admin-form">
+          <input type="password" id="admin-code" placeholder="Code administrateur" aria-label="Code administrateur" required />
+          <div class="actions">
+            <button type="button" class="btn" id="admin-cancel">Annuler</button>
+            <button type="submit" class="btn primary">Continuer</button>
+          </div>
+          <p class="error" id="admin-error" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+
+    <!-- React + ReactDOM + GSAP from esm.sh and mount TextType -->
+    <script type="module">
+      import React from "https://esm.sh/react@18.3.1";
+      import { createRoot } from "https://esm.sh/react-dom@18.3.1/client";
+      import gsap from "https://esm.sh/gsap@3.12.2";
+      // Import the TextType component (we add this file below)
+      import TextType from "./TextType.jsx";
+
+      const rootEl = document.getElementById('text-type-root');
+      const root = createRoot(rootEl);
+
+      root.render(
+        React.createElement(
+          'div',
+          { style: { textAlign: 'center' } },
+          React.createElement(TextType, {
+            text: ["Bienvenue dans votre dashboard"],
+            as: "h1",
+            typingSpeed: 50,
+            deletingSpeed: 30,
+            pauseDuration: 2200,
+            initialDelay: 200,
+            loop: false,
+            className: "hero-typed",
+            showCursor: true,
+            cursorCharacter: '|',
+            textColors: ['#ffffff'],
+            startOnVisible: false
+          })
+        )
+      );
+    </script>
+  </body>
+</html>

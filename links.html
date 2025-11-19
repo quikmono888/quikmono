@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Lien utile — Quikmono</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/gh/calcom/font@v2/fonts.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      /* Grid of square link cards */
+      .links-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 1rem;
+        margin-top: 1rem;
+      }
+      .link-card {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: .5rem;
+        background: rgba(255,255,255,0.03);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: .6rem;
+        text-decoration: none;
+        color: inherit;
+        min-height: 150px;
+        box-sizing: border-box;
+      }
+      .link-card .thumb {
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        border-radius: 8px;
+        overflow: hidden;
+        background: linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.12));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .link-card .thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .link-card .meta {
+        display: flex;
+        flex-direction: column;
+        gap: .25rem;
+        padding: 0 .25rem;
+      }
+      .link-card strong { font-size: .95rem; }
+      .link-card .url { color: var(--muted); font-size: .8rem; word-break: break-all; }
+      /* Archive obfuscated variant */
+      .link-card.obfuscated .url { letter-spacing: .1em; filter: blur(0.6px); }
+      .link-card.obfuscated .thumb { opacity: .85; }
+    </style>
+  </head>
+  <body>
+    <header class="hero" style="min-height: 30vh;">
+      <div class="bg-orbs" aria-hidden="true"></div>
+      <div class="hero-content">
+        <h1>Lien utile</h1>
+        <p class="byline">Ressources et téléchargements pratiques</p>
+      </div>
+    </header>
+
+    <main class="container">
+      <h2>Ressources recommandées</h2>
+
+      <div class="links-grid" role="list">
+        <a class="link-card" href="https://www.t411.eu" target="_blank" rel="noopener noreferrer" role="listitem">
+          <div class="thumb" aria-hidden="true">
+          </div>
+          <div class="meta">
+            <strong>T411</strong>
+            <span class="url">https://www.t411.eu</span>
+          </div>
+        </a>
+
+        <a class="link-card" href="https://steamdb.info" target="_blank" rel="noopener noreferrer" role="listitem">
+          <div class="thumb" aria-hidden="true">
+          </div>
+          <div class="meta">
+            <strong>SteamDB</strong>
+            <span class="url">https://steamdb.info</span>
+          </div>
+        </a>
+
+        <a class="link-card" href="https://sourceforge.net/projects/qbittorrent" target="_blank" rel="noopener noreferrer" role="listitem">
+          <div class="thumb" aria-hidden="true">
+          </div>
+          <div class="meta">
+            <strong>qBittorrent (SourceForge)</strong>
+            <span class="url">https://sourceforge.net/projects/qbittorrent</span>
+          </div>
+        </a>
+
+        <a class="link-card" href="https://www.filezigzag.com/online-converter" target="_blank" rel="noopener noreferrer" role="listitem">
+          <div class="thumb" aria-hidden="true">
+          </div>
+          <div class="meta">
+            <strong>FileZigZag</strong>
+            <span class="url">https://www.filezigzag.com/online-converter</span>
+          </div>
+        </a>
+
+        <a class="link-card" href="https://gofile.io/home" target="_blank" rel="noopener noreferrer" role="listitem">
+          <div class="thumb" aria-hidden="true">
+          </div>
+          <div class="meta">
+            <strong>Gofile</strong>
+            <span class="url">https://gofile.io/home</span>
+          </div>
+        </a>
+
+        <a class="link-card" href="https://addons.opera.com/fr/extensions/details/ublock" target="_blank" rel="noopener noreferrer" role="listitem">
+          <div class="thumb" aria-hidden="true">
+          </div>
+          <div class="meta">
+            <strong>uBlock (Opera)</strong>
+            <span class="url">https://addons.opera.com/fr/extensions/details/ublock</span>
+          </div>
+        </a>
+
+        <a class="link-card" href="https://mangoofx.com" target="_blank" rel="noopener noreferrer" role="listitem">
+          <div class="thumb" aria-hidden="true">
+          </div>
+          <div class="meta">
+            <strong>MangooFX</strong>
+            <span class="url">https://mangoofx.com</span>
+          </div>
+        </a>
+
+        <a class="link-card" href="https://www.submagic.co/?utm_source=Google_ads&utm_campaign=Google_ads" target="_blank" rel="noopener noreferrer" role="listitem">
+          <div class="thumb" aria-hidden="true">
+          </div>
+          <div class="meta">
+            <strong>Submagic</strong>
+            <span class="url">https://www.submagic.co</span>
+          </div>
+        </a>
+
+        <!-- Newly added links -->
+        <a class="link-card" href="https://reactbits.dev/get-started/index" target="_blank" rel="noopener noreferrer" role="listitem">
+          <div class="thumb" aria-hidden="true"></div>
+          <div class="meta">
+            <strong>React Bits</strong>
+            <span class="url">https://reactbits.dev/get-started/index</span>
+          </div>
+        </a>
+
+        <a class="link-card" href="https://fitgirl-repacks.site/popular-repacks" target="_blank" rel="noopener noreferrer" role="listitem">
+          <div class="thumb" aria-hidden="true"></div>
+          <div class="meta">
+            <strong>FitGirl Repacks</strong>
+            <span class="url">https://fitgirl-repacks.site/popular-repacks</span>
+          </div>
+        </a>
+
+        <a class="link-card" href="https://neal.fun" target="_blank" rel="noopener noreferrer" role="listitem">
+          <div class="thumb" aria-hidden="true"></div>
+          <div class="meta">
+            <strong>Neal.fun</strong>
+            <span class="url">https://neal.fun</span>
+          </div>
+        </a>
+
+        <a class="link-card" href="https://www.recycle.video/Accueil" target="_blank" rel="noopener noreferrer" role="listitem">
+          <div class="thumb" aria-hidden="true"></div>
+          <div class="meta">
+            <strong>Recycle.Video</strong>
+            <span class="url">https://www.recycle.video/Accueil</span>
+          </div>
+        </a>
+
+        <a class="link-card" href="https://piratebayproxy.net/fr" target="_blank" rel="noopener noreferrer" role="listitem">
+          <div class="thumb" aria-hidden="true"></div>
+          <div class="meta">
+            <strong>PirateBay Proxy</strong>
+            <span class="url">https://piratebayproxy.net/fr</span>
+          </div>
+        </a>
+
+        <a class="link-card" href="https://seostudio.tools/fr" target="_blank" rel="noopener noreferrer" role="listitem">
+          <div class="thumb" aria-hidden="true"></div>
+          <div class="meta">
+            <strong>SEO Studio Tools</strong>
+            <span class="url">https://seostudio.tools/fr</span>
+          </div>
+        </a>
+        <!-- End newly added links -->
+
+        <!-- Admin-only JS Tools (obfuscated, requires admin code) -->
+        <a class="link-card obfuscated" href="#" id="js-tools-card" role="listitem" aria-describedby="admin-note">
+          <div class="thumb" aria-hidden="true">
+          </div>
+          <div class="meta">
+            <strong>Javascript Tools</strong>
+            <span class="url">https://***********</span>
+          </div>
+        </a>
+
+        <!-- Archive: obfuscated and requires admin code (handled by script) -->
+        <a class="link-card obfuscated" href="#" id="archive-card" role="listitem" aria-describedby="archive-note">
+          <div class="thumb" aria-hidden="true">
+          </div>
+          <div class="meta">
+            <strong>Archive</strong>
+            <span class="url">https://***********</span>
+          </div>
+        </a>
+      </div>
+
+      <p class="note" style="margin-top:1rem;">Note : vérifiez toujours les sources officielles pour les téléchargements et évitez les sites non vérifiés.</p>
+
+      <div style="margin-top:2rem; display:flex; gap:.75rem; flex-wrap:wrap;">
+        <a class="back-top" href="index.html#categories">← Retour aux catégories</a>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p> Quikmono</p>
+    </footer>
+
+    <!-- Loading overlay -->
+    <div id="loading-overlay" aria-hidden="true">
+      <div class="loader" role="status" aria-label="Chargement">
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+      </div>
+    </div>
+
+    <!-- Admin guard modal -->
+    <div id="admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-title" aria-hidden="true">
+      <div class="admin-dialog">
+        <h3 id="admin-title">Attention</h3>
+        <p>Cette action ne peut qu'être exécutée par un administrateur.<br>Veuillez rentrer votre code administrateur.</p>
+        <form id="admin-form">
+          <input type="password" id="admin-code" placeholder="Code administrateur" aria-label="Code administrateur" required />
+          <div class="actions">
+            <button type="button" class="btn" id="admin-cancel">Annuler</button>
+            <button type="submit" class="btn primary">Continuer</button>
+          </div>
+          <p class="error" id="admin-error" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+  </body>
+</html>

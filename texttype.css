@@ -1,0 +1,43 @@
+/* TextType.css - styles for typed heading and cursor */
+.text-type {
+  display: inline-flex;
+  align-items: center;
+  gap: .5ch;
+  line-height: 1.05;
+  font-family: "Space Grotesk", "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-weight: 700;
+  color: #fff;
+  font-size: clamp(1.75rem, 4vw, 3.5rem);
+  margin: 0;
+  padding: 0;
+}
+
+.text-type__content {
+  display: inline-block;
+  white-space: nowrap;
+  overflow: hidden;
+  vertical-align: middle;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.text-type__cursor {
+  display: inline-block;
+  font-weight: 700;
+  color: #fff;
+  opacity: 1;
+  transform-origin: center;
+  font-size: inherit;
+  line-height: 1;
+  margin-left: .1rem;
+}
+
+/* hide when requested */
+.text-type__cursor--hidden {
+  opacity: 0 !important;
+}
+
+/* small responsive tweak for very small screens */
+@media (max-width: 420px) {
+  .text-type { font-size: 1.6rem; }
+}
